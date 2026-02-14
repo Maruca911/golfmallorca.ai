@@ -1,0 +1,1 @@
+golfmallorca.ai
