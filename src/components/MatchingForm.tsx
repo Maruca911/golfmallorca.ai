@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Send, CheckCircle, Loader2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { isBackendEnabled, supabase } from '../lib/supabase';
+
+const BACKEND_DISABLED_NOTICE = 'Lead and newsletter submissions are temporarily unavailable while we complete backend setup. Please check back shortly.';
 
 interface MatchingFormProps {
   defaultInterest?: string;
@@ -60,6 +62,9 @@ export default function MatchingForm({ defaultInterest = '', compact = false }: 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isBackendEnabled || !supabase) {
+      return;
+    }
     setLoading(true);
     const { error } = await supabase.from('leads').insert(form);
     setLoading(false);
@@ -86,6 +91,7 @@ export default function MatchingForm({ defaultInterest = '', compact = false }: 
 
   return (
     <form onSubmit={handleSubmit} className={`bg-white rounded-2xl shadow-xl ${compact ? 'p-6' : 'p-8 md:p-12'}`}>
+      <fieldset disabled={!isBackendEnabled} className={!isBackendEnabled ? 'opacity-70' : ''}>
       <div className="flex items-center gap-2 mb-8">
         {Array.from({ length: totalSteps }, (_, i) => (
           <div key={i} className="flex items-center gap-2 flex-1">
@@ -312,6 +318,10 @@ export default function MatchingForm({ defaultInterest = '', compact = false }: 
       <p className="text-xs text-gray-400 mt-4 text-center">
         Free service. No spam. We match you with vetted golf providers in Mallorca.
       </p>
+      </fieldset>
+      {!isBackendEnabled && (
+        <p className="text-amber-700 text-sm mt-3">{BACKEND_DISABLED_NOTICE}</p>
+      )}
     </form>
   );
 }
