@@ -1,15 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Flag, Instagram, Twitter, Mail, AlertTriangle } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { isBackendEnabled, supabase } from '../lib/supabase';
+
+const BACKEND_DISABLED_NOTICE = 'Lead and newsletter submissions are temporarily unavailable while we complete backend setup. Please check back shortly.';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error' | 'disabled'>('idle');
 
   const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
+    if (!isBackendEnabled || !supabase) {
+      setStatus('disabled');
+      return;
+    }
     setStatus('loading');
     const { error } = await supabase.from('newsletter_subscribers').insert({ email });
     if (error) {
@@ -102,11 +108,12 @@ export default function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email"
                 required
+                disabled={!isBackendEnabled}
                 className="flex-1 px-3 py-2 rounded-md bg-fairway-800 border border-fairway-700 text-white placeholder:text-fairway-400 text-sm focus:outline-none focus:ring-2 focus:ring-accent-400"
               />
               <button
                 type="submit"
-                disabled={status === 'loading'}
+                disabled={!isBackendEnabled || status === 'loading'}
                 className="px-4 py-2 bg-accent-300 text-fairway-900 font-semibold rounded-md text-sm hover:bg-accent-400 transition-colors disabled:opacity-60"
               >
                 {status === 'loading' ? '...' : 'Join'}
@@ -117,6 +124,9 @@ export default function Footer() {
             )}
             {status === 'error' && (
               <p className="text-red-400 text-xs mt-2">Something went wrong. Try again.</p>
+            )}
+            {(!isBackendEnabled || status === 'disabled') && (
+              <p className="text-amber-300 text-xs mt-2">{BACKEND_DISABLED_NOTICE}</p>
             )}
           </div>
         </div>
