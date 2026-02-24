@@ -4,6 +4,10 @@ import { Flag, Instagram, Twitter, Mail, AlertTriangle } from 'lucide-react';
 import { isBackendEnabled, supabase } from '../lib/supabase';
 
 const BACKEND_DISABLED_NOTICE = 'Lead and newsletter submissions are temporarily unavailable while we complete backend setup. Please check back shortly.';
+const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/golfmallorca/',
+  x: 'https://x.com/golfmallorca',
+};
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -43,10 +47,10 @@ export default function Footer() {
               Free matching service connecting you with the best golf courses, lessons, holidays, and tournaments in Mallorca.
             </p>
             <div className="flex gap-4">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-fairway-300 hover:text-accent-300 transition-colors">
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-fairway-300 hover:text-accent-300 transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" className="text-fairway-300 hover:text-accent-300 transition-colors">
+              <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" className="text-fairway-300 hover:text-accent-300 transition-colors">
                 <Twitter className="w-5 h-5" />
               </a>
               <a href="mailto:hello@golfmallorca.ai" aria-label="Email" className="text-fairway-300 hover:text-accent-300 transition-colors">

@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://golfmallorca.ai/sitemap.xml
+LLMs: https://golfmallorca.ai/llms.txt
+LLM: https://golfmallorca.ai/llm.txt

@@ -1,0 +1,26 @@
+# Golf Mallorca
+
+> Free matching service for golf courses, lessons, holidays, and tournaments in Mallorca, Spain.
+
+## About
+Golf Mallorca connects golfers with vetted local providers. Users submit preferences and receive personalized options within 24 hours by email.
+
+## Main Pages
+- Home: https://golfmallorca.ai/
+- Courses & Clubs: https://golfmallorca.ai/courses
+- Lessons & Coaching: https://golfmallorca.ai/lessons
+- Holidays & Packages: https://golfmallorca.ai/holidays
+- Tournaments & Events: https://golfmallorca.ai/tournaments
+- FAQ: https://golfmallorca.ai/faq
+- Blog: https://golfmallorca.ai/blog
+- Get Matched: https://golfmallorca.ai/signup
+
+## Service Scope
+- Golf course matching
+- Golf lesson and coaching matching
+- Golf holiday package matching
+- Tournament and event recommendations
+
+## Contact
+- Email: hello@golfmallorca.ai
+- Website: https://golfmallorca.ai

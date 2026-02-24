@@ -1,0 +1,6 @@
+# LLM pointer for Golf Mallorca
+
+This site provides its full crawler index at:
+https://golfmallorca.ai/llms.txt
+
+Use that file as the primary machine-readable reference.
